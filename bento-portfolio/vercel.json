@@ -12,6 +12,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/miracle/", "destination": "https://miracle-three-rho.vercel.app/" },
     {
       "source": "/miracle/:path*",
       "destination": "https://miracle-three-rho.vercel.app/:path*"

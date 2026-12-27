@@ -89,7 +89,7 @@ export const projects: Project[] = [
     repo: github + "/GALAXY-GLIDE",
   },
   {
-    name: "Miracle Website", image: "/media/miracle.jpg", category: "Native tools / Website",
+    name: "Miracle Website", image: "/media/miracle-website.jpg", category: "Native tools / Website",
     overview: "A home for my desktop file converter",
     detail: "Miracle converts images, video, audio, and documents on your computer. The site introduces the app and points to preview builds.",
     stack: "macOS · Windows · File conversion", url: "https://miracle-three-rho.vercel.app",
