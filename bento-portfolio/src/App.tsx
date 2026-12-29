@@ -427,18 +427,34 @@ function Contact() {
   );
 }
 
+const INTRO_SEEN_KEY = "miracle-intro-seen";
+
+function introAlreadySeen() {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function App() {
-  const [intro, setIntro] = useState(true);
-  const [entered, setEntered] = useState(false);
+  // Reloading in the same tab must not replay the intro gate.
+  const [intro, setIntro] = useState(() => !introAlreadySeen());
+  const [entered, setEntered] = useState(() => introAlreadySeen());
   useEffect(() => {
     function restore(event: PageTransitionEvent) {
-      if (event.persisted) setIntro(true);
+      if (event.persisted && !introAlreadySeen()) setIntro(true);
     }
     window.addEventListener("pageshow", restore);
     return () => window.removeEventListener("pageshow", restore);
   }, []);
 
   const finish = useCallback(() => {
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    } catch {
+      // Storage unavailable; intro simply shows again next load.
+    }
     setIntro(false);
     setEntered(true);
     requestAnimationFrame(() => {
