@@ -1,5 +1,5 @@
 export const email = "founder@ishuu.me";
-export const github = "https://github.com/ishuu9837";
+export const github = "https://github.com/ishuu-me";
 export const linkedin = "https://www.linkedin.com/in/eswar854/";
 export const instagram = "https://www.instagram.com/ishuu.me/";
 export const twitter = "https://x.com/ishuu4me";
