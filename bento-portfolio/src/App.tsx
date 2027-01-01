@@ -3,7 +3,7 @@ import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, LockKeyhole, Twitter, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Github, Instagram, Linkedin, Mail, Menu, LockKeyhole, Twitter, X } from "lucide-react";
 import { Intro } from "./Intro";
 import { Board, BoardPiece } from "./Board";
 import { ThemeToggle } from "./ThemeToggle";
@@ -199,11 +199,11 @@ function ProjectCard({ project, index, onOpen }: {
     <article className="project-card">
       <NeonEdgeButton className="project-preview" type="button" aria-haspopup="dialog"
         aria-label={"View project details for " + project.name} onClick={event => onOpen(event.currentTarget)}>
-        <span className="project-preview-frame" ref={frame} data-playing={project.illustration ? undefined : visible}>
+        <span className="project-preview-frame" ref={frame} data-playing={project.illustration || project.screenshots ? undefined : visible}>
           <span className="project-preview-window">
             {project.previewVideo
               ? <AcademyProjectPreview src={project.previewVideo} visible={visible} />
-              : <img src={project.image} alt="" loading="lazy" decoding="async" />}
+              : <img className={project.screenshots ? "app-preview" : undefined} src={project.image} alt="" loading="lazy" decoding="async" />}
           </span>
         </span>
         <span className="project-card-meta">
@@ -218,6 +218,9 @@ function ProjectCard({ project, index, onOpen }: {
           <div className="project-links">
             {project.repo && <a className="project-link project-repo" href={project.repo} target="_blank" rel="noopener noreferrer"
               aria-label={project.name + " on GitHub"} title="GitHub repository"><Github size={15} aria-hidden="true" /></a>}
+            {project.downloadUrl && <a className="project-link" href={project.downloadUrl} aria-label={"Download " + project.name + " DMG"}>
+              <Download size={13} aria-hidden="true" /> Download DMG
+            </a>}
             {project.url && <a className="project-link project-live" href={project.url} target="_blank" rel="noopener noreferrer"
               aria-label={project.name + " live site"}>Live <ArrowUpRight size={12} aria-hidden="true" /></a>}
           </div>
@@ -257,7 +260,16 @@ function Projects() {
             <NeonEdgeButton type="button" className="white-button icon-button" aria-label="Close project details" autoFocus
               onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></NeonEdgeButton>
           </header>
-          {selected.previewVideo
+          {selected.screenshots ? (
+            <div className="project-screenshots">
+              {selected.screenshots.map(shot => (
+                <a key={shot.src} href={shot.src} target="_blank" rel="noopener noreferrer">
+                  <img src={shot.src} alt={selected.name + " " + shot.label} />
+                  <span>{shot.label} <ArrowUpRight size={14} aria-hidden="true" /></span>
+                </a>
+              ))}
+            </div>
+          ) : selected.previewVideo
             ? <AcademyProjectPreview src={selected.previewVideo} visible />
             : <img src={selected.image} alt={selected.name + (selected.illustration ? " illustration" : " website screenshot")} />}
           <div className="project-dialog-copy">
@@ -265,6 +277,9 @@ function Projects() {
             <p>{selected.detail}</p>
             <p className="micro">{selected.stack}</p>
             <div className="project-dialog-actions">
+              {selected.downloadUrl && <a className="white-button" href={selected.downloadUrl}>
+                Download DMG <Download size={16} aria-hidden="true" />
+              </a>}
               {(selected.url || selected.repo) && <a className="white-button" href={selected.url ?? selected.repo} target="_blank" rel="noopener noreferrer">
                 {selected.linkLabel ?? (selected.url ? "Visit website" : "View source")} <ArrowUpRight size={16} aria-hidden="true" />
               </a>}

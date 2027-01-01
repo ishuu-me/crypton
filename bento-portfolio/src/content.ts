@@ -18,6 +18,8 @@ export type Project = {
   detail: string;
   stack: string;
   url?: string;
+  downloadUrl?: string;
+  screenshots?: { src: string; label: string }[];
   demoUrl?: string;
   repo?: string;
   linkLabel?: string;
@@ -25,7 +27,22 @@ export type Project = {
   previewVideo?: string;
 };
 
+const frameTapEditor = "/media/frametap/editor.png";
+
 export const projects: Project[] = [
+  {
+    name: "FrameTap", image: frameTapEditor, category: "macOS / Screen recording",
+    overview: "Record your Mac and turn clicks into close-ups",
+    detail: "Capture a display, window or area with system sound and the microphone off. Adjust automatic zooms, trim the clip and export a new MP4 without changing the original. Requires macOS 15 or later on Apple silicon or Intel. The app is locally signed and not notarized.",
+    stack: "Swift · SwiftUI · ScreenCaptureKit · AVFoundation",
+    repo: github + "/frametap",
+    linkLabel: "View on GitHub",
+    downloadUrl: github + "/frametap/releases/download/v0.3/FrameTap-0.3.dmg",
+    screenshots: [
+      { src: "/media/frametap/recorder.png", label: "Recorder" },
+      { src: frameTapEditor, label: "Built-in editor" },
+    ],
+  },
   {
     name: "SpendWise", image: "/media/spendwise.png", category: "Full stack / Personal finance",
     overview: "Track expenses against a monthly budget",

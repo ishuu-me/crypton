@@ -127,6 +127,11 @@ html:has(.project-dialog[open]){overflow:hidden}
 .project-dialog-header h3{font-size:clamp(25px,4vw,46px);line-height:1.04;font-weight:700;margin-top:5px}
 .project-dialog-header button{flex:none}
 .project-dialog article>img{width:100%;max-height:42dvh;object-fit:contain;background:#131313;border-radius:10px}
+.project-preview img.app-preview{object-fit:contain}
+.project-screenshots{display:grid;grid-template-columns:530fr 808fr;gap:12px}
+.project-screenshots img{width:100%;border-radius:8px}
+.project-screenshots span{display:flex;align-items:center;gap:4px;margin-top:6px;font:12px var(--font-mono)}
+@media(max-width:540px){.project-screenshots{grid-template-columns:1fr}.project-screenshots img{max-height:34dvh;object-fit:contain}.project-screenshots span{justify-content:center}}
 .project-dialog-copy{display:grid;justify-items:start;gap:11px;margin-top:19px}
 .project-dialog-copy h4{font-size:clamp(20px,2.7vw,29px);font-weight:700;line-height:1.13}
 .project-dialog-copy p:not(.micro){font-size:clamp(16px,2vw,20px);line-height:1.4}
