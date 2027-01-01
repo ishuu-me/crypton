@@ -35,8 +35,9 @@ export const projects: Project[] = [
     overview: "Record your Mac and turn clicks into close-ups",
     detail: "Capture a display, window or area with system sound and the microphone off. Adjust automatic zooms, trim the clip and export a new MP4 without changing the original. Requires macOS 15 or later on Apple silicon or Intel. The app is locally signed and not notarized.",
     stack: "Swift · SwiftUI · ScreenCaptureKit · AVFoundation",
+    url: "https://ishuu.me/frametap/",
     repo: github + "/frametap",
-    linkLabel: "View on GitHub",
+    linkLabel: "Website",
     downloadUrl: github + "/frametap/releases/download/v0.3/FrameTap-0.3.dmg",
     screenshots: [
       { src: "/media/frametap/recorder.png", label: "Recorder" },

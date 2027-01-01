@@ -222,7 +222,7 @@ function ProjectCard({ project, index, onOpen }: {
               <Download size={13} aria-hidden="true" /> Download DMG
             </a>}
             {project.url && <a className="project-link project-live" href={project.url} target="_blank" rel="noopener noreferrer"
-              aria-label={project.name + " live site"}>Live <ArrowUpRight size={12} aria-hidden="true" /></a>}
+              aria-label={project.name + " live site"}>{project.downloadUrl ? "Website" : "Live"} <ArrowUpRight size={12} aria-hidden="true" /></a>}
           </div>
         </div>
         <p className="project-summary">{project.overview}</p>
@@ -280,8 +280,11 @@ function Projects() {
               {selected.downloadUrl && <a className="white-button" href={selected.downloadUrl}>
                 Download DMG <Download size={16} aria-hidden="true" />
               </a>}
-              {(selected.url || selected.repo) && <a className="white-button" href={selected.url ?? selected.repo} target="_blank" rel="noopener noreferrer">
-                {selected.linkLabel ?? (selected.url ? "Visit website" : "View source")} <ArrowUpRight size={16} aria-hidden="true" />
+              {selected.url && <a className="white-button" href={selected.url} target="_blank" rel="noopener noreferrer">
+                {selected.linkLabel ?? "Visit website"} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>}
+              {selected.repo && (!selected.url || selected.downloadUrl) && <a className="white-button" href={selected.repo} target="_blank" rel="noopener noreferrer">
+                {selected.downloadUrl ? "View on GitHub" : selected.linkLabel ?? "View source"} <ArrowUpRight size={16} aria-hidden="true" />
               </a>}
               {selected.demoUrl && <a className="white-button" href={selected.demoUrl} target="_blank" rel="noopener noreferrer">
                 Try without signing in <ArrowUpRight size={16} aria-hidden="true" />

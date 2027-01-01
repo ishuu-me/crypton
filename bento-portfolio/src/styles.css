@@ -111,6 +111,7 @@ img{display:block}
 .project-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:14px}
 .project-card-copy h3{font-size:clamp(21px,2.25vw,32px);line-height:1.02}
 .project-links{display:flex;gap:5px}
+.project-card .project-links{flex-wrap:wrap}
 .project-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:3px 6px;border:1px solid #d7d1c7;border-radius:4px;color:var(--ink);background:#fff;font:500 10px/1.2 var(--font-mono)}
 .project-link:hover{background:#e8e8e8}
 .project-repo{width:28px;padding:0}
